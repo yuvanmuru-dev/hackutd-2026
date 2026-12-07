@@ -1,0 +1,22 @@
+# Keep the brain image small and keep secrets out of it.
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/.venv/
+**/node_modules/
+**/.next/
+.git/
+.github/
+.claude/
+.agents/
+docs/
+evals/
+web/
+voice/
+messaging/
+watcher/
+scripts/
+figma-skills/
+agent/test_*.py
+agent/**/test_*.py
