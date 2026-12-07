@@ -41,6 +41,22 @@ npm install
 npm run dev
 ```
 
+## Deploy (public demo)
+
+The hosted demo is two pieces: the web app on Vercel and the brain on Render, running in MOCK mode (it replays the recorded demo stories; no API keys, no real texts or calls).
+
+1. **Push first.** Both hosts build from GitHub, so `render.yaml`, `agent/Dockerfile` and `.dockerignore` must be on the branch they deploy.
+2. **Brain on Render.** New > Blueprint > pick this repo. `render.yaml` builds `agent/Dockerfile` from the repo root and sets `MOCK=1`. When it is live, open `https://<your-brain>.onrender.com/health` and check it returns `"ok": true`.
+3. **Web on Vercel.** New Project > import this repo > set **Root Directory** to `web`. Add the environment variable `NEXT_PUBLIC_BRAIN_URL=https://<your-brain>.onrender.com` (https, no trailing slash) and deploy. The value is baked in at build time, so redeploy after changing it.
+4. **Try it.** Open `/console` on the Vercel URL, play a scenario, then watch `/guardian`.
+
+Limits to know about:
+
+- Keep `MOCK=1` on any public URL. The brain's API has no login, so `MOCK=0` would let anyone spend the NVIDIA key and trigger outbound messages.
+- All visitors share one in-memory demo state, and anyone can reset it. It also clears when the brain restarts.
+- Render's free plan sleeps after about 15 minutes idle; the first request after that takes up to a minute.
+- Voice, messaging and the watcher are not part of the hosted demo.
+
 ## Team
 
 - Ishan Sowgathali ([Ish0212](https://github.com/Ish0212))

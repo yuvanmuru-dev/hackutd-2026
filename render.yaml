@@ -1,0 +1,14 @@
+# Render blueprint for the Titan brain (public demo, MOCK mode).
+# In Render: New > Blueprint > pick this repo. The web app deploys separately on Vercel (see README, "Deploy").
+services:
+  - type: web
+    name: titan-brain
+    runtime: docker
+    plan: free
+    dockerfilePath: ./agent/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    # Keep this at one instance (the default): state is in memory, so a second instance would show different cases.
+    envVars:
+      - key: MOCK
+        value: "1" # keep at 1 on a public URL: the API has no login, so MOCK=0 would expose the NVIDIA key's quota
