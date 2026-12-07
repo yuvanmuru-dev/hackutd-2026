@@ -6,6 +6,7 @@ Titan is a scam-intervention prototype built at HackUTD 2026 (Nov 7–8, 2026, U
 
 - 🏆 **1st Place, Photon Sponsor Track — HackUTD 2026** 
 - [Devpost](https://devpost.com/software/titan-vx59lz) 
+- **[Live demo](https://titan-guard.vercel.app)** — open [`/console`](https://titan-guard.vercel.app/console), play a scenario, then watch [`/guardian`](https://titan-guard.vercel.app/guardian). It replays recorded stories (no real texts or calls), and the first click can take up to a minute while the server wakes.
 
 ## How it works
 
@@ -66,5 +67,6 @@ Limits to know about:
 
 ## Links
 
+- Live demo: https://titan-guard.vercel.app
 - Devpost: https://devpost.com/software/titan-vx59lz
 - HackUTD 2026 (ZeroDay): Nov 7–8, 2026, UT Dallas
